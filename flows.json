@@ -7,16 +7,6 @@
         "info": "fdfdsf"
     },
     {
-        "id": "3cc11d24.ff01a2",
-        "type": "comment",
-        "z": "f6f2187d.f17ca8",
-        "name": "WARNING: please check you have started this container with a volume that is mounted to /data\\n otherwise any flow changes are lost when you redeploy or upgrade the container\\n (e.g. upgrade to a more recent node-red docker image).\\n  If you are using named volumes you can ignore this warning.\\n Double click or see info side panel to learn how to start Node-RED in Docker to save your work",
-        "info": "\nTo start docker with a bind mount volume (-v option), for example:\n\n```\ndocker run -it -p 1880:1880 -v /home/user/node_red_data:/data --name mynodered nodered/node-red\n```\n\nwhere `/home/user/node_red_data` is a directory on your host machine where you want to store your flows.\n\nIf you do not do this then you can experiment and redploy flows, but if you restart or upgrade the container the flows will be disconnected and lost. \n\nThey will still exist in a hidden data volume, which can be recovered using standard docker techniques, but that is much more complex than just starting with a named volume as described above.",
-        "x": 350,
-        "y": 80,
-        "wires": []
-    },
-    {
         "id": "cbeb6b05e2ba34ec",
         "type": "tab",
         "label": "Flow 1",
@@ -5123,6 +5113,369 @@
         "wires": []
     },
     {
+        "id": "3cc11d24.ff01a2",
+        "type": "comment",
+        "z": "f6f2187d.f17ca8",
+        "name": "WARNING: please check you have started this container with a volume that is mounted to /data\\n otherwise any flow changes are lost when you redeploy or upgrade the container\\n (e.g. upgrade to a more recent node-red docker image).\\n  If you are using named volumes you can ignore this warning.\\n Double click or see info side panel to learn how to start Node-RED in Docker to save your work",
+        "info": "\nTo start docker with a bind mount volume (-v option), for example:\n\n```\ndocker run -it -p 1880:1880 -v /home/user/node_red_data:/data --name mynodered nodered/node-red\n```\n\nwhere `/home/user/node_red_data` is a directory on your host machine where you want to store your flows.\n\nIf you do not do this then you can experiment and redploy flows, but if you restart or upgrade the container the flows will be disconnected and lost. \n\nThey will still exist in a hidden data volume, which can be recovered using standard docker techniques, but that is much more complex than just starting with a named volume as described above.",
+        "x": 350,
+        "y": 80,
+        "wires": []
+    },
+    {
+        "id": "09e64dd51b271e1c",
+        "type": "OpcUa-Client",
+        "z": "f6f2187d.f17ca8",
+        "endpoint": "ba2876673ecff77e",
+        "action": "read",
+        "deadbandtype": "a",
+        "deadbandvalue": 1,
+        "time": 10,
+        "timeUnit": "s",
+        "certificate": "n",
+        "localfile": "",
+        "localkeyfile": "",
+        "securitymode": "None",
+        "securitypolicy": "None",
+        "useTransport": false,
+        "maxChunkCount": 1,
+        "maxMessageSize": 8192,
+        "receiveBufferSize": 8192,
+        "sendBufferSize": 8192,
+        "setstatusandtime": false,
+        "keepsessionalive": false,
+        "name": "",
+        "applicationName": "",
+        "applicationUri": "",
+        "l": false,
+        "x": 695,
+        "y": 320,
+        "wires": [
+            [
+                "b57663749761f6f0"
+            ],
+            [],
+            []
+        ]
+    },
+    {
+        "id": "17df5741485c9785",
+        "type": "inject",
+        "z": "f6f2187d.f17ca8",
+        "name": "",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 120,
+        "y": 320,
+        "wires": [
+            [
+                "5541bbeda00bf210"
+            ]
+        ]
+    },
+    {
+        "id": "b57663749761f6f0",
+        "type": "debug",
+        "z": "f6f2187d.f17ca8",
+        "name": "debug 1",
+        "active": false,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 740,
+        "y": 480,
+        "wires": []
+    },
+    {
+        "id": "251d0c0f74048026",
+        "type": "OpcUa-Item",
+        "z": "f6f2187d.f17ca8",
+        "item": "ns=2;s=SimulatedPlant/Generated/Tag00003",
+        "datatype": "",
+        "value": "",
+        "name": "",
+        "x": 480,
+        "y": 440,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "8c1200f0d96049b0",
+        "type": "debug",
+        "z": "f6f2187d.f17ca8",
+        "name": "debug 4",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "true",
+        "targetType": "full",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 520,
+        "y": 200,
+        "wires": []
+    },
+    {
+        "id": "5541bbeda00bf210",
+        "type": "change",
+        "z": "f6f2187d.f17ca8",
+        "name": "",
+        "rules": [
+            {
+                "t": "set",
+                "p": "topic",
+                "pt": "msg",
+                "to": "ns=2;s=SimulatedPlant/Generated/Tag00003",
+                "tot": "str"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 270,
+        "y": 320,
+        "wires": [
+            [
+                "09e64dd51b271e1c"
+            ]
+        ]
+    },
+    {
+        "id": "8f6b726652a08f17",
+        "type": "function",
+        "z": "f6f2187d.f17ca8",
+        "name": "Tag List",
+        "func": "// Reads {tagCount, namespaceIndex, lanes} from the inject node above.\n// Builds NodeIds matching opcua_simulator_scalable.py's Generated/TagNNNNN\n// pattern, splits them into `lanes` roughly-equal chunks, and sends one\n// message per output — each output feeds its own OPC UA Client (Subscribe)\n// node, i.e. its own independent Subscription (see guide Part on sharding).\n\nconst cfg = msg.payload || {};\nconst tagCount = cfg.tagCount || 1000;\nconst ns = cfg.namespaceIndex || 2;\n// const lanes = cfg.lanes || 5;\n\nconst allNodeIds = [];\nfor (let i = 1; i <= tagCount; i++) {\n    const padded = String(i).padStart(5, '0');\n    allNodeIds.push('ns=' + ns + ';s=SimulatedPlant/Generated/Tag' + padded);\n}\n\n// const perLane = Math.ceil(allNodeIds.length / lanes);\n// const outputs = [];\n// for (let l = 0; l < allNodeIds.length; l++) {\n    // const chunk = allNodeIds.slice(l * perLane, (l + 1) * perLane);\n    // if (chunk.length === 0) { outputs.push(null); continue; }\n    // outputs.push({\n//         action: 'subscribe',\n//         topic: 'multiple',               \n//         payload: allNodeIds[l],\n//     });\n// }\n\nnode.status({ fill: 'green', shape: 'dot', text: tagCount + ' tags across ' });\n// return outputs;\n// Wrap the entire array inside a single message object\nreturn {\n    // action: 'read',\n    // topic: 'readmultiple',\n    topic: allNodeIds // This passes the whole array down 1 wire\n};\n",
+        "outputs": 1,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 320,
+        "y": 640,
+        "wires": [
+            [
+                "b0183c85bf36bfd3",
+                "4e37e9e968b600f7"
+            ]
+        ]
+    },
+    {
+        "id": "8782843aeb3b6611",
+        "type": "OpcUa-Client",
+        "z": "f6f2187d.f17ca8",
+        "endpoint": "ba2876673ecff77e",
+        "action": "subscribe",
+        "deadbandtype": "a",
+        "deadbandvalue": 1,
+        "time": 10,
+        "timeUnit": "s",
+        "certificate": "n",
+        "localfile": "",
+        "localkeyfile": "",
+        "securitymode": "None",
+        "securitypolicy": "None",
+        "useTransport": false,
+        "maxChunkCount": 1,
+        "maxMessageSize": 8192,
+        "receiveBufferSize": 8192,
+        "sendBufferSize": 8192,
+        "setstatusandtime": false,
+        "keepsessionalive": false,
+        "name": "",
+        "applicationName": "",
+        "applicationUri": "",
+        "l": false,
+        "x": 575,
+        "y": 640,
+        "wires": [
+            [
+                "c00c34d48c748a63"
+            ],
+            [],
+            []
+        ]
+    },
+    {
+        "id": "c00c34d48c748a63",
+        "type": "debug",
+        "z": "f6f2187d.f17ca8",
+        "name": "debug 5",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "true",
+        "targetType": "full",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 720,
+        "y": 640,
+        "wires": []
+    },
+    {
+        "id": "5b93334be1ffd2ab",
+        "type": "inject",
+        "z": "f6f2187d.f17ca8",
+        "name": "",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 160,
+        "y": 640,
+        "wires": [
+            [
+                "8f6b726652a08f17"
+            ]
+        ]
+    },
+    {
+        "id": "b0183c85bf36bfd3",
+        "type": "debug",
+        "z": "f6f2187d.f17ca8",
+        "name": "debug 6",
+        "active": false,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "true",
+        "targetType": "full",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 460,
+        "y": 760,
+        "wires": []
+    },
+    {
+        "id": "4e37e9e968b600f7",
+        "type": "split",
+        "z": "f6f2187d.f17ca8",
+        "name": "",
+        "splt": "\\n",
+        "spltType": "str",
+        "arraySplt": 1,
+        "arraySpltType": "len",
+        "stream": false,
+        "addname": "",
+        "property": "topic",
+        "x": 470,
+        "y": 640,
+        "wires": [
+            [
+                "8782843aeb3b6611"
+            ]
+        ]
+    },
+    {
+        "id": "4db0318dae853a7b",
+        "type": "inject",
+        "z": "f6f2187d.f17ca8",
+        "name": "",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "readmultiple",
+        "payload": "",
+        "payloadType": "date",
+        "x": 420,
+        "y": 540,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "6d4336fc9ded131c",
+        "type": "inject",
+        "z": "cbeb6b05e2ba34ec",
+        "name": "",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 200,
+        "y": 240,
+        "wires": [
+            [
+                "d6d92edfe75edcf7"
+            ]
+        ]
+    },
+    {
+        "id": "d6d92edfe75edcf7",
+        "type": "function",
+        "z": "cbeb6b05e2ba34ec",
+        "name": "function 95",
+        "func": "\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 390,
+        "y": 160,
+        "wires": [
+            []
+        ]
+    },
+    {
         "id": "ea4e308695cd7365",
         "type": "comment",
         "z": "2252c0de80328ec1",
@@ -8719,312 +9072,6 @@
             [
                 "a712f3f2eacde644"
             ]
-        ]
-    },
-    {
-        "id": "09e64dd51b271e1c",
-        "type": "OpcUa-Client",
-        "z": "f6f2187d.f17ca8",
-        "endpoint": "ba2876673ecff77e",
-        "action": "read",
-        "deadbandtype": "a",
-        "deadbandvalue": 1,
-        "time": 10,
-        "timeUnit": "s",
-        "certificate": "n",
-        "localfile": "",
-        "localkeyfile": "",
-        "securitymode": "None",
-        "securitypolicy": "None",
-        "useTransport": false,
-        "maxChunkCount": 1,
-        "maxMessageSize": 8192,
-        "receiveBufferSize": 8192,
-        "sendBufferSize": 8192,
-        "setstatusandtime": false,
-        "keepsessionalive": false,
-        "name": "",
-        "applicationName": "",
-        "applicationUri": "",
-        "l": false,
-        "x": 695,
-        "y": 320,
-        "wires": [
-            [
-                "b57663749761f6f0"
-            ],
-            [],
-            []
-        ]
-    },
-    {
-        "id": "17df5741485c9785",
-        "type": "inject",
-        "z": "f6f2187d.f17ca8",
-        "name": "",
-        "props": [
-            {
-                "p": "payload"
-            },
-            {
-                "p": "topic",
-                "vt": "str"
-            }
-        ],
-        "repeat": "",
-        "crontab": "",
-        "once": false,
-        "onceDelay": 0.1,
-        "topic": "",
-        "payload": "",
-        "payloadType": "date",
-        "x": 120,
-        "y": 320,
-        "wires": [
-            [
-                "5541bbeda00bf210"
-            ]
-        ]
-    },
-    {
-        "id": "b57663749761f6f0",
-        "type": "debug",
-        "z": "f6f2187d.f17ca8",
-        "name": "debug 1",
-        "active": false,
-        "tosidebar": true,
-        "console": false,
-        "tostatus": false,
-        "complete": "false",
-        "statusVal": "",
-        "statusType": "auto",
-        "x": 740,
-        "y": 480,
-        "wires": []
-    },
-    {
-        "id": "251d0c0f74048026",
-        "type": "OpcUa-Item",
-        "z": "f6f2187d.f17ca8",
-        "item": "ns=2;s=SimulatedPlant/Generated/Tag00003",
-        "datatype": "",
-        "value": "",
-        "name": "",
-        "x": 480,
-        "y": 440,
-        "wires": [
-            []
-        ]
-    },
-    {
-        "id": "8c1200f0d96049b0",
-        "type": "debug",
-        "z": "f6f2187d.f17ca8",
-        "name": "debug 4",
-        "active": true,
-        "tosidebar": true,
-        "console": false,
-        "tostatus": false,
-        "complete": "true",
-        "targetType": "full",
-        "statusVal": "",
-        "statusType": "auto",
-        "x": 520,
-        "y": 200,
-        "wires": []
-    },
-    {
-        "id": "5541bbeda00bf210",
-        "type": "change",
-        "z": "f6f2187d.f17ca8",
-        "name": "",
-        "rules": [
-            {
-                "t": "set",
-                "p": "topic",
-                "pt": "msg",
-                "to": "ns=2;s=SimulatedPlant/Generated/Tag00003",
-                "tot": "str"
-            }
-        ],
-        "action": "",
-        "property": "",
-        "from": "",
-        "to": "",
-        "reg": false,
-        "x": 270,
-        "y": 320,
-        "wires": [
-            [
-                "09e64dd51b271e1c"
-            ]
-        ]
-    },
-    {
-        "id": "8f6b726652a08f17",
-        "type": "function",
-        "z": "f6f2187d.f17ca8",
-        "name": "Tag List",
-        "func": "// Reads {tagCount, namespaceIndex, lanes} from the inject node above.\n// Builds NodeIds matching opcua_simulator_scalable.py's Generated/TagNNNNN\n// pattern, splits them into `lanes` roughly-equal chunks, and sends one\n// message per output — each output feeds its own OPC UA Client (Subscribe)\n// node, i.e. its own independent Subscription (see guide Part on sharding).\n\nconst cfg = msg.payload || {};\nconst tagCount = cfg.tagCount || 1000;\nconst ns = cfg.namespaceIndex || 2;\n// const lanes = cfg.lanes || 5;\n\nconst allNodeIds = [];\nfor (let i = 1; i <= tagCount; i++) {\n    const padded = String(i).padStart(5, '0');\n    allNodeIds.push('ns=' + ns + ';s=SimulatedPlant/Generated/Tag' + padded);\n}\n\n// const perLane = Math.ceil(allNodeIds.length / lanes);\n// const outputs = [];\n// for (let l = 0; l < allNodeIds.length; l++) {\n    // const chunk = allNodeIds.slice(l * perLane, (l + 1) * perLane);\n    // if (chunk.length === 0) { outputs.push(null); continue; }\n    // outputs.push({\n//         action: 'subscribe',\n//         topic: 'multiple',               \n//         payload: allNodeIds[l],\n//     });\n// }\n\nnode.status({ fill: 'green', shape: 'dot', text: tagCount + ' tags across ' });\n// return outputs;\n// Wrap the entire array inside a single message object\nreturn {\n    // action: 'read',\n    // topic: 'readmultiple',\n    topic: allNodeIds // This passes the whole array down 1 wire\n};\n",
-        "outputs": 1,
-        "timeout": "",
-        "noerr": 0,
-        "initialize": "",
-        "finalize": "",
-        "libs": [],
-        "x": 320,
-        "y": 640,
-        "wires": [
-            [
-                "b0183c85bf36bfd3",
-                "4e37e9e968b600f7"
-            ]
-        ]
-    },
-    {
-        "id": "8782843aeb3b6611",
-        "type": "OpcUa-Client",
-        "z": "f6f2187d.f17ca8",
-        "endpoint": "ba2876673ecff77e",
-        "action": "subscribe",
-        "deadbandtype": "a",
-        "deadbandvalue": 1,
-        "time": 10,
-        "timeUnit": "s",
-        "certificate": "n",
-        "localfile": "",
-        "localkeyfile": "",
-        "securitymode": "None",
-        "securitypolicy": "None",
-        "useTransport": false,
-        "maxChunkCount": 1,
-        "maxMessageSize": 8192,
-        "receiveBufferSize": 8192,
-        "sendBufferSize": 8192,
-        "setstatusandtime": false,
-        "keepsessionalive": false,
-        "name": "",
-        "applicationName": "",
-        "applicationUri": "",
-        "l": false,
-        "x": 575,
-        "y": 640,
-        "wires": [
-            [
-                "c00c34d48c748a63"
-            ],
-            [],
-            []
-        ]
-    },
-    {
-        "id": "c00c34d48c748a63",
-        "type": "debug",
-        "z": "f6f2187d.f17ca8",
-        "name": "debug 5",
-        "active": true,
-        "tosidebar": true,
-        "console": false,
-        "tostatus": false,
-        "complete": "true",
-        "targetType": "full",
-        "statusVal": "",
-        "statusType": "auto",
-        "x": 720,
-        "y": 640,
-        "wires": []
-    },
-    {
-        "id": "5b93334be1ffd2ab",
-        "type": "inject",
-        "z": "f6f2187d.f17ca8",
-        "name": "",
-        "props": [
-            {
-                "p": "payload"
-            },
-            {
-                "p": "topic",
-                "vt": "str"
-            }
-        ],
-        "repeat": "",
-        "crontab": "",
-        "once": false,
-        "onceDelay": 0.1,
-        "topic": "",
-        "payload": "",
-        "payloadType": "date",
-        "x": 160,
-        "y": 640,
-        "wires": [
-            [
-                "8f6b726652a08f17"
-            ]
-        ]
-    },
-    {
-        "id": "b0183c85bf36bfd3",
-        "type": "debug",
-        "z": "f6f2187d.f17ca8",
-        "name": "debug 6",
-        "active": false,
-        "tosidebar": true,
-        "console": false,
-        "tostatus": false,
-        "complete": "true",
-        "targetType": "full",
-        "statusVal": "",
-        "statusType": "auto",
-        "x": 460,
-        "y": 760,
-        "wires": []
-    },
-    {
-        "id": "4e37e9e968b600f7",
-        "type": "split",
-        "z": "f6f2187d.f17ca8",
-        "name": "",
-        "splt": "\\n",
-        "spltType": "str",
-        "arraySplt": 1,
-        "arraySpltType": "len",
-        "stream": false,
-        "addname": "",
-        "property": "topic",
-        "x": 470,
-        "y": 640,
-        "wires": [
-            [
-                "8782843aeb3b6611"
-            ]
-        ]
-    },
-    {
-        "id": "4db0318dae853a7b",
-        "type": "inject",
-        "z": "f6f2187d.f17ca8",
-        "name": "",
-        "props": [
-            {
-                "p": "payload"
-            },
-            {
-                "p": "topic",
-                "vt": "str"
-            }
-        ],
-        "repeat": "",
-        "crontab": "",
-        "once": false,
-        "onceDelay": 0.1,
-        "topic": "readmultiple",
-        "payload": "",
-        "payloadType": "date",
-        "x": 420,
-        "y": 540,
-        "wires": [
-            []
         ]
     },
     {
@@ -26539,14 +26586,14 @@
         "variable": "DB116_release_new_data",
         "diff": true,
         "name": "DB116.DBX0.0 (release_new_data)",
+        "info": "PLC INPUT – Monitors DB116.DBX0.0 (release_new_data). The S7 input is configured for change detection; the following switch allows only TRUE through to request the next container.",
         "x": 500,
         "y": 440,
         "wires": [
             [
                 "d0f2f26d021ac760"
             ]
-        ],
-        "info": "PLC INPUT – Monitors DB116.DBX0.0 (release_new_data). The S7 input is configured for change detection; the following switch allows only TRUE through to request the next container."
+        ]
     },
     {
         "id": "d0f2f26d021ac760",
@@ -26600,10 +26647,10 @@
         "endpoint": "kit_s7_plc",
         "variable": "",
         "name": "Write DB116 Data Registers",
+        "info": "PLC OUTPUT – Writes the 19 DB116 data variables supplied by Fetch Pending & Write All DB116 Registers. Confirm on the installed node-red-contrib-s7 version that the configured variable-array/payload-array message format is supported before production use.",
         "x": 1500,
         "y": 440,
-        "wires": [],
-        "info": "PLC OUTPUT – Writes the 19 DB116 data variables supplied by Fetch Pending & Write All DB116 Registers. Confirm on the installed node-red-contrib-s7 version that the configured variable-array/payload-array message format is supported before production use."
+        "wires": []
     },
     {
         "id": "ba29009b8eba24ee",
@@ -26614,14 +26661,14 @@
         "variable": "",
         "diff": false,
         "name": "DB116 all values (write read-back)",
+        "info": "PLC READ-BACK INPUT – Reads the configured S7 variable table as one object. Verify Write -> Trigger compares this data with the 19 expected values and triggers the PLC only after a match. This mode and payload shape must match the installed node-red-contrib-s7 version.",
         "x": 500,
         "y": 500,
         "wires": [
             [
                 "935f2312dabb7d36"
             ]
-        ],
-        "info": "PLC READ-BACK INPUT – Reads the configured S7 variable table as one object. Verify Write -> Trigger compares this data with the 19 expected values and triggers the PLC only after a match. This mode and payload shape must match the installed node-red-contrib-s7 version."
+        ]
     },
     {
         "id": "935f2312dabb7d36",
@@ -26654,10 +26701,10 @@
         "endpoint": "kit_s7_plc",
         "variable": "DB116_new_data_trigger",
         "name": "DB116.DBX514.0 = True",
+        "info": "PLC OUTPUT – Sets DB116.DBX514.0 (New Data Trigger) TRUE only after all 19 data values have passed read-back verification. The PLC program must reset this trigger according to the agreed handshake.",
         "x": 1490,
         "y": 480,
-        "wires": [],
-        "info": "PLC OUTPUT – Sets DB116.DBX514.0 (New Data Trigger) TRUE only after all 19 data values have passed read-back verification. The PLC program must reset this trigger according to the agreed handshake."
+        "wires": []
     },
     {
         "id": "5061a3e587cf38c0",
@@ -26700,14 +26747,14 @@
         "variable": "DB116_data_received_ack",
         "diff": true,
         "name": "DB116.DBX0.1 (data_received_ack)",
+        "info": "PLC INPUT – Monitors DB116.DBX0.1 (data_received_ack). A TRUE transition is filtered and passed to the queue acknowledgement handler. This ACK means the PLC accepted the transferred data; it does not mean kitting is complete.",
         "x": 500,
         "y": 600,
         "wires": [
             [
                 "7b4c2ce915c649b4"
             ]
-        ],
-        "info": "PLC INPUT – Monitors DB116.DBX0.1 (data_received_ack). A TRUE transition is filtered and passed to the queue acknowledgement handler. This ACK means the PLC accepted the transferred data; it does not mean kitting is complete."
+        ]
     },
     {
         "id": "7b4c2ce915c649b4",
@@ -26763,14 +26810,14 @@
         "variable": "DB116_kitting_start_trigger",
         "diff": true,
         "name": "DB116.DBX0.2 (kitting_start_trigger)",
+        "info": "PLC INPUT – Monitors DB116.DBX0.2 (kitting_start_trigger). A TRUE transition indicates that the PLC has started processing the loaded container and is sent to the Started payload builder.",
         "x": 500,
         "y": 660,
         "wires": [
             [
                 "81bc61195b6639f2"
             ]
-        ],
-        "info": "PLC INPUT – Monitors DB116.DBX0.2 (kitting_start_trigger). A TRUE transition indicates that the PLC has started processing the loaded container and is sent to the Started payload builder."
+        ]
     },
     {
         "id": "81bc61195b6639f2",
@@ -26851,14 +26898,14 @@
         "variable": "DB116_kitting_complete_trigger",
         "diff": true,
         "name": "DB116.DBX0.3 (kitting_complete_trigger)",
+        "info": "PLC INPUT – Monitors DB116.DBX0.3 (kitting_complete_trigger). A TRUE transition indicates that the PLC has completed the current container and is sent to the Completed payload builder.",
         "x": 520,
         "y": 720,
         "wires": [
             [
                 "26508ab24fcd0622"
             ]
-        ],
-        "info": "PLC INPUT – Monitors DB116.DBX0.3 (kitting_complete_trigger). A TRUE transition indicates that the PLC has completed the current container and is sent to the Completed payload builder."
+        ]
     },
     {
         "id": "26508ab24fcd0622",
@@ -26993,14 +27040,14 @@
         "variable": "DB116_step4_container_id",
         "diff": false,
         "name": "Read DB116.S2.40 (step4_container_id)",
+        "info": "PLC INPUT – Reads the Step-4 container ID from DB116.S2.40 (DB116_step4_container_id). This value is cached for status reporting and checked against the active queue container.",
         "x": 520,
         "y": 820,
         "wires": [
             [
                 "5a8de6562bdd07fe"
             ]
-        ],
-        "info": "PLC INPUT – Reads the Step-4 container ID from DB116.S2.40 (DB116_step4_container_id). This value is cached for status reporting and checked against the active queue container."
+        ]
     },
     {
         "id": "5a8de6562bdd07fe",
@@ -27030,14 +27077,14 @@
         "variable": "DB116_step4_batch_id",
         "diff": false,
         "name": "Read DB116.S258.40 (step4_batch_id)",
+        "info": "PLC INPUT – Reads the Step-4 batch ID from DB116.S258.40 (DB116_step4_batch_id). This value is cached for status reporting.",
         "x": 510,
         "y": 880,
         "wires": [
             [
                 "d9beef5b3cb9cd5e"
             ]
-        ],
-        "info": "PLC INPUT – Reads the Step-4 batch ID from DB116.S258.40 (DB116_step4_batch_id). This value is cached for status reporting."
+        ]
     },
     {
         "id": "d9beef5b3cb9cd5e",
